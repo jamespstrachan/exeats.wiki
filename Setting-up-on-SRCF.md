@@ -2,11 +2,17 @@
 
 Must be logged in to webserver.srcf.net as a user who's part of the `exeats` group.
 
-`source ~/exeats/env/bin/activate`
+`sudo -u exeats -s`
 
-`cd ~/exeats/repo/src`
+`./societies/exeats/restart_server.sh`
 
-`gunicorn --bind 0.0.0.0:55080 exeatsproject.wsgi --daemon --reload --timeout 60`
+This restart script is referenced in neighbouring `crontab` file which triggers it to restart after a server reboot.
+
+## Old way
+
+`source /societies/exeats/env/bin/activate`
+
+`gunicorn --bind 0.0.0.0:55080 --chdir /societies/exeats/repo/src exeatsproject.wsgi --daemon --reload --timeout 60`
 
 to stop:
 
