@@ -4,7 +4,9 @@ Must be logged in to webserver.srcf.net as a user who's part of the `exeats` gro
 
 `source ~/exeats/env/bin/activate`
 
-`gunicorn --bind 0.0.0.0:55080 ~/exeats/repo/src/exeatsproject.wsgi --daemon --reload --timeout 60`
+`~/exeats/repo/src`
+
+`gunicorn --bind 0.0.0.0:55080 exeatsproject.wsgi --daemon --reload --timeout 60`
 
 to stop:
 
